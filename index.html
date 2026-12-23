@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <title>Library Book Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Library Book Tracker home">
+          <span class="brand-mark" aria-hidden="true">LB</span>
+          <span>Little Library</span>
+        </a>
+        <span class="topbar-note">YOUR PERSONAL CATALOG</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A calmer way to keep track</p>
+        <h1 id="page-title">Your library,<br /><span>at a glance.</span></h1>
+        <p class="intro-copy">Keep your favorite reads organized and always know what’s ready for the next chapter.</p>
+      </section>
+
+      <section class="stats" aria-label="Library summary">
+        <article class="stat-card">
+          <span class="stat-icon total-icon" aria-hidden="true">▤</span>
+          <div><p class="stat-label">TOTAL BOOKS</p><p class="stat-value" id="total-count">0</p></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon available-icon" aria-hidden="true">✓</span>
+          <div><p class="stat-label">AVAILABLE</p><p class="stat-value" id="available-count">0</p></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon issued-icon" aria-hidden="true">↗</span>
+          <div><p class="stat-label">ON LOAN</p><p class="stat-value" id="issued-count">0</p></div>
+        </article>
+      </section>
+
+      <section class="library-panel" aria-labelledby="collection-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2 id="collection-title">Your books</h2>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search by title</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Search by title..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter books">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All books</button>
+            <button class="filter-button" type="button" data-filter="available" aria-pressed="false">Available</button>
+            <button class="filter-button" type="button" data-filter="issued" aria-pressed="false">On loan</button>
+          </div>
+          <button class="add-button" id="show-form-button" type="button"><span aria-hidden="true">+</span> Add a book</button>
+        </div>
+
+        <form class="add-form" id="add-book-form" hidden>
+          <div class="form-heading">
+            <div><h3>Add to your library</h3><p>Enter the book details below.</p></div>
+            <button class="close-form" id="hide-form-button" type="button" aria-label="Close form">×</button>
+          </div>
+          <div class="form-fields">
+            <label>Book title <span aria-hidden="true">*</span><input id="book-title" name="title" maxlength="120" required placeholder="e.g. The Midnight Library" /></label>
+            <label>Author <span class="optional">(optional)</span><input id="book-author" name="author" maxlength="100" placeholder="e.g. Matt Haig" /></label>
+          </div>
+          <div class="form-actions">
+            <p class="form-message" id="form-message" aria-live="polite"></p>
+            <button class="submit-button" type="submit">Add book</button>
+          </div>
+        </form>
+
+        <p class="visually-hidden" id="library-status" role="status" aria-live="polite"></p>
+        <div class="book-list" id="book-list"></div>
+      </section>
+
+      <footer>MADE FOR THE LOVE OF READING <span aria-hidden="true">✦</span></footer>
+    </main>
+  </body>
+</html>
